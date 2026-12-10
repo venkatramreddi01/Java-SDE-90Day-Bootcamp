@@ -48,6 +48,22 @@ Java-SDE-90Day-Bootcamp/
 | **BS on Answer** | Capacity Minimization | `CapacityToShipPackages` (LeetCode 1011) | $O(N \log S)$ | $O(1)$ |
 | **CS Core** | OS Fundamentals | Process vs Thread, Call Stack vs Heap, Concurrency | - | - |
 
+### **Week 3: Stacks, Queues, Monotonic Deque & OS Concurrency**
+| Topic | Pattern | Problems / Modules Completed | Time Complexity | Space Complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| **Concurrency Project** | Doubly Linked List + HashMap | `LRUCache` (Thread-Safe In-Memory Cache) | $O(1)$ | $O(C)$ |
+| **Stack** | LIFO / Auxiliary Min Tracking | `ValidParentheses` (LC 20), `MinStack` (LC 155) | $O(N)$, $O(1)$ | $O(N)$ |
+| **Monotonic Stack** | Next Greater / Histogram | `NextGreaterElement` (LC 496), `DailyTemperatures` (LC 739), `LargestRectangleInHistogram` (LC 84) | $O(N)$ | $O(N)$ |
+| **Queue & Deque** | Two-Stack Queue / Monotonic Deque | `MyQueue` (LC 232), `SlidingWindowMaximum` (LC 239) | $O(N)$ | $O(K)$ |
+| **OS & Concurrency** | Scheduling, Memory, Synchronization | `ProducerConsumer` (`BlockingQueue`), `OS_Concepts_Notes` (Paging, Thrashing, Mutex/Semaphore) | - | - |
+
+### **Week 4: DBMS, SQL, Recursion & Backtracking**
+| Topic | Pattern | Problems / Modules Completed | Time Complexity | Space Complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| **DBMS Core** | ACID, Normalization, SQL, Indexing, 2PL | `DBMS_Concepts_Notes`, `SQL_Joins_Subqueries_Notes`, `DBMS_Indexing_Notes`, `DBMS_Transactions_Notes` | - | - |
+| **Recursion** | Call Stack & Divide & Conquer | `RecursionBasics` (Fast Power `Pow(x, n)` - LC 50, Tree Recursion), `Recursion_Notes` | $O(\log N)$ | $O(\log N)$ |
+| **Backtracking** | Choose $\rightarrow$ Explore $\rightarrow$ Unchoose | `BacktrackingPatterns` (Subsets LC 78, Permutations LC 46, Combination Sum LC 39), `Backtracking_Notes` | $O(2^N)$, $O(N!)$ | $O(N)$ |
+
 ---
 
 ## 🛠️ How to Run
