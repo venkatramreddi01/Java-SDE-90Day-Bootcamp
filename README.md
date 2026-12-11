@@ -64,6 +64,23 @@ Java-SDE-90Day-Bootcamp/
 | **Recursion** | Call Stack & Divide & Conquer | `RecursionBasics` (Fast Power `Pow(x, n)` - LC 50, Tree Recursion), `Recursion_Notes` | $O(\log N)$ | $O(\log N)$ |
 | **Backtracking** | Choose $\rightarrow$ Explore $\rightarrow$ Unchoose | `BacktrackingPatterns` (Subsets LC 78, Permutations LC 46, Combination Sum LC 39), `Backtracking_Notes` | $O(2^N)$, $O(N!)$ | $O(N)$ |
 
+### **Week 5: Binary Trees & Binary Search Trees (Phase 2 Kickoff)**
+| Topic | Pattern | Problems / Modules Completed | Time Complexity | Space Complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tree DFS** | Pre/In/Post-Order + Bottom-Up Height | `BinaryTreeDFS` (Max Depth LC 104), `BinaryTree_DFS_Notes` | $O(N)$ | $O(H)$ |
+| **Tree BFS** | Queue + `levelSize` Snapshot | `BinaryTreeBFS` (Level Order LC 102, Zigzag LC 103), `BinaryTreeBFSExtensions` (Right View LC 199, Avg Levels LC 637) | $O(N)$ | $O(N)$ |
+| **Tree Properties** | Post-Order Sentinel & Backtracking | `BinaryTreeDFSAdvanced` (Diameter LC 543, Balanced LC 110), `BinaryTreeProblems` (Invert LC 226, Symmetric LC 101, LCA LC 236, Path Sum II LC 113) | $O(N)$ | $O(H)$ |
+| **Binary Search Trees** | Range Bounds & Divide & Conquer | `BinarySearchTree` (Search LC 700, Insert LC 701, Validate LC 98), `BSTAndConstruct` (LCA BST LC 235, Construct BT LC 105), `Week5_Trees_Review` | $O(H)$ / $O(N)$ | $O(N)$ |
+
+### **Week 6: Heaps / Priority Queues & Graph Foundations**
+| Topic | Pattern | Problems / Modules Completed | Time Complexity | Space Complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| **Top-K Heaps** | Min/Max-Heap Inversion & Comparators | `KthLargestElement` (LC 215), `TopKElements` (Top K Frequent LC 347, K Closest LC 973), `Heap_Foundations_Notes` | $O(N \log K)$ | $O(K)$ / $O(N)$ |
+| **Advanced Heaps** | Multi-Way Merge & Greedy Framing | `AdvancedHeaps` (Merge k Sorted Lists LC 23 Hard, Task Scheduler LC 621), `Advanced_Heaps_Notes` | $O(N \log K)$, $O(N)$ | $O(K)$, $O(1)$ |
+| **Two Heaps** | Dual-Heap Median Balancing | `MedianFinder` (Find Median from Data Stream LC 295 Hard), `Two_Heaps_Pattern_Notes` | $O(\log N)$ / $O(1)$ | $O(N)$ |
+| **Graph Foundations** | Adjacency List + BFS/DFS | `GraphTraversals` (Multi-Component BFS/DFS), `Graph_Foundations_Notes` | $O(V + E)$ | $O(V)$ |
+| **Cycle Detection** | Parent Tracking & `pathVisited[]` / Kahn's | `GraphCycleDetection` (Undirected BFS/DFS, Directed DFS & Kahn's BFS), `Week6_Heaps_Graphs_Review` | $O(V + E)$ | $O(V)$ |
+
 ---
 
 ## 🛠️ How to Run
