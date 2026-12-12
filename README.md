@@ -1,6 +1,7 @@
 # 🚀 Java SDE 90-Day Bootcamp
 
 > **Goal**: Master Data Structures, Algorithms, Computer Science Fundamentals, and Enterprise Java Engineering to crack top product-based companies (Google, Microsoft, Amazon, Apple, Rippling, Meesho, etc.).
+> **Progress**: **50 / 90 Days Completed** (Weeks 1–7 Core DSA, OS & DBMS Mastered — 100% Quiz Streaks in Weeks 5, 6 & 7!)
 
 ---
 
@@ -9,14 +10,27 @@
 ```text
 Java-SDE-90Day-Bootcamp/
 ├── README.md
+├── notes/
+├── visualizer/               # Interactive Zero-Scroll Algorithm & Memory Visualizer
 └── src/
     ├── collections/          # Java Memory Model, Equals & HashCode, Collections Framework
-    ├── twopointers/          # Inward & Fast/Slow Two Pointer Patterns
+    ├── twopointers/          # Inward & Optimization Two Pointer Patterns
     ├── fastslow/             # Fast & Slow Pointers (Hare & Tortoise), Array Partitioning
     ├── slidingwindow/        # Fixed & Dynamic Sliding Window Patterns
-    ├── hashmap/              # Prefix Sum + HashMap, String Categorization, HashSet Sequences
-    ├── matrix/               # 2D Matrix Manipulation & Spiral Traversals
-    └── binarysearch/         # Rotated Binary Search & Binary Search on Answer
+    ├── hashmap/              # Prefix Sum + HashMap, Grouping, HashSet Sequences
+    ├── matrix/               # 2D Matrix Rotation & Spiral Traversals
+    ├── binarysearch/         # Rotated Binary Search & Binary Search on Answer
+    ├── lru/                  # Thread-Safe Concurrent O(1) LRU Cache System
+    ├── stack/                # Valid Parentheses, Min Stack, Monotonic Stack Patterns
+    ├── queue/                # Two-Stack Queue & Sliding Window Maximum (Monotonic Deque)
+    ├── os/                   # OS Scheduling, Memory Paging, Producer-Consumer Concurrency
+    ├── dbms/                 # ACID, Normalization, SQL Joins, B+ Tree Indexing, 2PL
+    ├── recursion/            # Call Stack Memory Model & Divide and Conquer
+    ├── backtracking/         # Subsets, Permutations & Combination Sum Templates
+    ├── trees/                # Binary Tree DFS/BFS, BST Validation, LCA & Tree Reconstruction
+    ├── heaps/                # Min/Max-Heaps, Top-K, Merge k Lists, Task Scheduler, Two Heaps
+    ├── graphs/               # Adjacency List, Cycle Detection, Topo Sort, Grids, Dijkstra, DSU
+    └── dp/                   # 1D DP (Memoization, Tabulation, O(1) Space), Coin Change & LIS
 ```
 
 ---
@@ -80,6 +94,16 @@ Java-SDE-90Day-Bootcamp/
 | **Two Heaps** | Dual-Heap Median Balancing | `MedianFinder` (Find Median from Data Stream LC 295 Hard), `Two_Heaps_Pattern_Notes` | $O(\log N)$ / $O(1)$ | $O(N)$ |
 | **Graph Foundations** | Adjacency List + BFS/DFS | `GraphTraversals` (Multi-Component BFS/DFS), `Graph_Foundations_Notes` | $O(V + E)$ | $O(V)$ |
 | **Cycle Detection** | Parent Tracking & `pathVisited[]` / Kahn's | `GraphCycleDetection` (Undirected BFS/DFS, Directed DFS & Kahn's BFS), `Week6_Heaps_Graphs_Review` | $O(V + E)$ | $O(V)$ |
+
+### **Week 7: Advanced Graphs & 1D Dynamic Programming (Days 44–50)**
+| Topic | Pattern | Problems / Modules Completed | Time Complexity | Space Complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| **Topological Sort** | Kahn's BFS & 3-State DFS Stack | `CourseScheduleTopoSort` (LC 207 & 210), `Topological_Sort_Notes` | $O(V + E)$ | $O(V + E)$ |
+| **2D Grid Graphs** | DFS Flood Fill & Multi-Source BFS | `GridGraphs` (Number of Islands LC 200, Rotting Oranges LC 994), `Grid_Graphs_Notes` | $O(R \cdot C)$ | $O(R \cdot C)$ |
+| **Shortest Path** | Dijkstra's + Min-Heap Relaxation | `DijkstraShortestPath` (Network Delay Time LC 743), `Dijkstra_Algorithm_Notes` | $O((V+E)\log V)$ | $O(V + E)$ |
+| **Union-Find (DSU)** | Path Compression + Union by Rank | `DisjointSetUnion` (Redundant Connection LC 684, LC 323), `Union_Find_DSU_Notes` | $O(E \cdot \alpha(N))$ | $O(N)$ |
+| **1D DP Foundations** | Memo $\rightarrow$ Tabulation $\rightarrow$ $O(1)$ Space | `DP1DFoundations` (Climbing Stairs LC 70, House Robber LC 198), `DP_1D_Foundations_Notes` | $O(N)$ | $O(1)$ |
+| **Classic 1D DP** | Unbounded Target & Patience Binary Search | `Classic1DDPPatterns` (Coin Change LC 322, LIS LC 300), `Week7_Graphs_DP_Review` | $O(A \cdot K)$, $O(N \log N)$ | $O(A)$, $O(N)$ |
 
 ---
 
