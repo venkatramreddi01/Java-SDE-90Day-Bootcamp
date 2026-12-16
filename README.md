@@ -105,6 +105,13 @@ Java-SDE-90Day-Bootcamp/
 | **1D DP Foundations** | Memo $\rightarrow$ Tabulation $\rightarrow$ $O(1)$ Space | `DP1DFoundations` (Climbing Stairs LC 70, House Robber LC 198), `DP_1D_Foundations_Notes` | $O(N)$ | $O(1)$ |
 | **Classic 1D DP** | Unbounded Target & Patience Binary Search | `Classic1DDPPatterns` (Coin Change LC 322, LIS LC 300), `Week7_Graphs_DP_Review` | $O(A \cdot K)$, $O(N \log N)$ | $O(A)$, $O(N)$ |
 
+### **Week 8: 2D Dynamic Programming (Days 51–53)**
+| Topic | Pattern | Problems / Modules Completed | Time Complexity | Space Complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| **2D Grid DP** | DAG Row-by-Row & $O(N)$ Rolling Row | `Grid2DDP` (Unique Paths LC 62, Min Path Sum LC 64), `Grid_2D_DP_Notes` | $O(M \cdot N)$ | $O(N)$ |
+| **2D String DP** | `(m+1)x(n+1)` Padding & Edit Ops | `String2DDP` (LCS LC 1143, Edit Distance LC 72), `String_2D_DP_Notes` | $O(M \cdot N)$ | $O(M \cdot N)$ / $O(N)$ |
+| **0/1 Knapsack** | Backward Sum Loop (`target -> num`) | `KnapsackDP` (Partition Equal Subset Sum LC 416, Target Sum LC 494), `Knapsack_01_DP_Notes` | $O(N \cdot T)$ | $O(T)$ |
+
 ---
 
 ## 🛠️ How to Run
