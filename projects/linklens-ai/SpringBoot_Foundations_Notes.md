@@ -24,4 +24,16 @@
 - Java `record`: Immutable DTO automatically converted to JSON by Jackson (e.g., `{"status":"UP","message":"..."}`).
 
 ---
+
+## 5. Day 55 — Reading Inputs & HTTP Status Codes (Notebook Page 3)
+- **`@PostMapping`**: Handles HTTP POST requests (used to create new resources).
+- **`@RequestBody`**: Reads JSON from the HTTP request body and converts it into a Java `record`/DTO.
+- **`@PathVariable`**: Extracts a dynamic placeholder from the URL path (e.g., `@GetMapping("/{code}")` $\rightarrow$ `@PathVariable String code`).
+- **`ResponseEntity<T>`**: Envelope holding BOTH an HTTP Status Code and a JSON response body:
+  - `200 OK`: Data found and returned (`ResponseEntity.ok(...)`)
+  - `201 Created`: New resource created (`ResponseEntity.status(HttpStatus.CREATED).body(...)`)
+  - `400 Bad Request`: Invalid/empty client input (`ResponseEntity.badRequest().body(...)`)
+  - `404 Not Found`: Requested short code does not exist (`ResponseEntity.status(HttpStatus.NOT_FOUND)...`)
+
+---
 *Created as part of the 90-Day SDE Master Preparation Bootcamp.*
