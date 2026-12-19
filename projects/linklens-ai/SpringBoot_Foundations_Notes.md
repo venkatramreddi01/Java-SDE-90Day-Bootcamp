@@ -36,4 +36,15 @@
   - `404 Not Found`: Requested short code does not exist (`ResponseEntity.status(HttpStatus.NOT_FOUND)...`)
 
 ---
+
+## 6. Day 56 — Persistence Layer: Connecting Java to SQL (Notebook Page 4)
+- **JPA / ORM**: Translates between Java `@Entity` objects and SQL database rows automatically.
+- **`@Entity` + `@Table(name = "links")`**: Maps a Java class to a SQL table.
+- **`@Id` + `@GeneratedValue(strategy = GenerationType.IDENTITY)`**: Auto-incrementing Primary Key (`1, 2, 3...`).
+- **`@Column(unique = true)`**: Enforces SQL uniqueness and indexes `short_code`.
+- **`JpaRepository<Link, Long>`**: Storekeeper interface — gives built-in `save()`, `findById()`, plus derived SQL queries from method names like `findByShortCode(...)`.
+- **`@Transactional`**: Ensures multi-step DB updates succeed or roll back together (ACID Atomicity from Week 4!).
+- **H2 Console (`spring.h2.console.enabled=true`)**: View live SQL tables at `http://localhost:8080/h2-console`.
+
+---
 *Created as part of the 90-Day SDE Master Preparation Bootcamp.*

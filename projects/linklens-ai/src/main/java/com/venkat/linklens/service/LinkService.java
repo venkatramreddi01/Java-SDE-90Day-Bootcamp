@@ -1,14 +1,16 @@
 package com.venkat.linklens.service;
 
+import com.venkat.linklens.model.Link;
+import com.venkat.linklens.repository.LinkRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.UUID;
 
 /**
- * THE CHEF (@Service) for URL Shortening:
- * Day 55 uses an in-memory thread-safe ConcurrentHashMap so we can focus
- * cleanly on REST inputs & HTTP status codes before adding SQL on Day 56.
+ * THE CHEF (@Service) — Day 56 Upgrade:
+ * Now delegates permanent storage to LinkRepository (the Storekeeper / SQL DB)
+ * instead of temporary RAM (ConcurrentHashMap)!
  */
 @Service
 public class LinkService {
@@ -16,30 +18,43 @@ public class LinkService {
     private static final String BASE62_CHARS =
             "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-    // Thread-safe storage (like our Week 3 ConcurrentHashMap + AtomicLong!)
-    private final ConcurrentHashMap<String, String> urlStore = new ConcurrentHashMap<>();
-    private final AtomicLong idCounter = new AtomicLong(10000);
+    private final LinkRepository linkRepository;
+
+    // Constructor Injection: Spring passes the Storekeeper automatically!
+    public LinkService(LinkRepository linkRepository) {
+        this.linkRepository = linkRepository;
+    }
 
     /**
-     * Generates a unique Base62 short code and saves the mapping.
+     * Saves the URL to SQL, uses the DB's auto-generated ID (+10000)
+     * to compute a unique Base62 short code, and updates the row atomically.
      */
+    @Transactional
     public String shortenUrl(String originalUrl) {
-        long uniqueId = idCounter.getAndIncrement();
-        String shortCode = encodeBase62(uniqueId);
-        urlStore.put(shortCode, originalUrl);
+        String tempCode = "tmp_" + UUID.randomUUID().toString().substring(0, 8);
+        Link saved = linkRepository.save(new Link(tempCode, originalUrl));
+
+        String shortCode = encodeBase62(10000L + saved.getId());
+        saved.setShortCode(shortCode);
+        linkRepository.save(saved);
+
         return shortCode;
     }
 
     /**
-     * Looks up the original URL for a given short code (or null if missing).
+     * Looks up the link in SQL, increments analytics clickCount, and returns originalUrl.
      */
+    @Transactional
     public String getOriginalUrl(String shortCode) {
-        return urlStore.get(shortCode);
+        return linkRepository.findByShortCode(shortCode)
+                .map(link -> {
+                    link.incrementClickCount();
+                    linkRepository.save(link);
+                    return link.getOriginalUrl();
+                })
+                .orElse(null);
     }
 
-    /**
-     * Converts a base-10 ID (e.g., 10000) into a compact Base62 string (e.g., "2bI").
-     */
     private String encodeBase62(long num) {
         if (num == 0) {
             return "0";
